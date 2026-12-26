@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Anomalous bunching in two output modes},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}QUANTUM OPTICS \quad / \quad PHOTON BUNCHING}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb{CP}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\Th}{\Theta_{\triangle}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dif}{\mathop{}\!\mathrm d}
+\begin{document}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad TWO OUTPUT MODES}\par
+{\huge\bfseries\color{ink}How much can polarization enhance photon bunching?\par}
+{\large Xinglang Zhang and Zhiqing Cui}\par
+Independent Researcher and HKUST \quad / \quad Equal contributions
+
+\subt{An open question}
+Inject one photon in each of $n$ distinct ports of a lossless linear interferometer. Ignore polarization at detection. For the event that all photons land in two designated outputs combined, let $R_n$ be the maximum probability ratio for pure product polarizations versus identical polarizations in the same device. Allow arbitrary extra vacuum ports, complex optical amplitudes and only positive denominators.
+
+Put $\tau=1/2+\mathrm iY$, $Y=\sqrt3/2$ and
+\[
+ \Th=\frac{\exp(\pi Y/6)}{\sqrt{2Y}\prod_{j\ge1}|1-\exp(2\pi\mathrm i j\tau)|^2},
+ \qquad A=(9/8)^{3/2}.
+\]
+Is the following sharp asymptotic true?
+\[
+ \boxed{\displaystyle \lim_{n\to\infty} n(2/\mathrm e)^n R_n
+          = A/\Th=1.0065096\ldots}
+\]
+
+\subt{Partial theorem submitted for checking}
+We prove that the limit exists and equals $A/\Theta$, with $1<\Theta\le\Th$. Here $\log\Theta$ is the minimum expected cost of a stationary intensity of a weighted entire function, specified in Section 5. The same constant is an infimum over square periodic cells containing any finite number of zeros. Section 8 gives an explicit test using just their positions.
+
+For the optical lower bound, take shapes minimizing the identical-photon permanent among unit output columns, with polarizations conjugate to those columns. This achieves the optimal ratio to relative error $o(1)$. Both probabilities can be small. The result concerns their ratio.
+
+The exponential base $\mathrm e/2$ was already given in [3]. The new issue is how close those identical photons can come to a perfectly uniform angular intensity on the scale of individual zeros. A triangular array gives a benchmark. We have no proof that it is best.
+
+\page{1 \quad From the interferometer to two integrals}
+Write $u_i,b_i\in\C^2$ for unit column directions at the designated ports and unit input polarizations. Put $H_{ij}=u_i^*u_j$, $S_{ij}=b_i^*b_j$. Then
+\[
+ R_n=\max_{u,b}\frac{\per(H\circ S)}{\per H},
+\]
+with entrywise product. Indeed, projecting every photon to the two ports replaces each one-particle vector by the restricted column tensored with its polarization. The squared norm of the symmetrized product, with the usual $1/\sqrt{n!}$ coefficient on the permutation sum, is the permanent of the projected Gram matrix by expansion. The input norm is one by distinct ports. Nonzero column lengths cancel in the ratio. For any $U=[u_1,\ldots,u_n]$, stack $cU$ above $(I-c^2U^*U)^{1/2}$ for $c=1/\sqrt n$, then complete to a unitary. This realizes every choice. See also [1--3].
+
+\subt{The exact normalization}
+For vectors $v_i\in\C^d$ and a standard circular complex Gaussian $g$, the expectation of $\prod|v_i^*g|^2$ equals their Gram permanent by pairing. Integrating out the radius gives the factor $(n+d-1)!/(d-1)!$ multiplying the mean over unit directions. Throughout, projective measures are invariant probabilities. Define
+\begin{align*}
+ L(x)&=n+\sum_i\log|u_i^*x|^2,\qquad D=\int_{\PP^1}\ee^{L(x)}\dd x,\\
+ h_i(X)&=2|u_i^* X\bar b_i|^2,\qquad
+ I_n=\int_{\PP^3}\prod_i h_i(X)\dd X ,
+\end{align*}
+where $X$ is a two by two matrix of Frobenius norm one, via the tensor coordinates. Since $|u_i^*x|^2$ is uniform on $[0,1]$, $\int L=0$ and $D\ge1$. Thus the denominator is positive and the maximum exists. Direct substitution gives
+\[
+ n(2/\ee)^n\frac{\per(H\circ S)}{\per H}
+     =\frac{n(n+2)(n+3)}{6D}\, I_n. \tag{1}
+\]
+Write $\Theta_n=\min_{u}D$. In Sections 5--7 we show $\Theta_n\to\Theta$. First we prove that the largest right side of (1) is $A/\Theta_n+o(1)$.
+
+\page{2 \quad Localization by a mixed polarization}
+For a trace-one positive semidefinite matrix $\rho$, put
+\[
+ P(\rho)=\sum_i\log(2u_i^*\rho u_i).
+\]
+Write $\rho=(1+r\cdot\sigma)/2$ using the identity and the three Pauli matrices, $|r|\le1$. If $a_i$ is the unit Bloch vector of $u_i$, then $2u_i^*\rho u_i=1+r\cdot a_i$. We use $\log0=-\infty$.
+
+\subt{A quantitative loss away from the center}
+For $g=\rho^{1/2}g_0$ with $g_0$ a standard complex Gaussian pair, let $\nu_\rho$ denote the law of its direction. Then
+\[
+ P(\rho)=\int L\dd\nu_\rho+
+       \frac n2\int_{-1}^1\log(1+|r|s)\dd s
+ \le \int L\dd\nu_\rho-n|r|^2/6. \tag{2}
+\]
+In fact $\E\log|u_i^*g|^2=\log(u_i^*\rho u_i)-\gamma$ where $\gamma$ is Euler's constant. On the other hand $\E\log\norm{g_0}^2=1-\gamma$, by the gamma integral. The squared norm ratio $\norm{g}^2/\norm{g_0}^2$ is uniform between the two eigenvalues (constant when equal). Subtraction gives (2), including rank one by direct evaluation. Pair $s$ with $-s$ and use $\log(1-t)\le-t$.
+
+The squared modulus of any homogeneous binary form of degree $n$ at a unit vector is at most $n+1$ times its spherical mean. Rotate the vector to the first axis and keep the first monomial in the orthogonal expansion. Thus $L\le B:=\log((n+1)D)$.
+
+Consider any sequence on which (1) stays bounded below by a positive constant. At a maximum of $\prod h_i$ take $\rho=XX^*$. Cauchy--Schwarz gives $h_i\le 2u_i^*\rho u_i$. Consequently
+\[
+ \log D-3\log n-O(1)\le\sum_i\log h_i\le
+ P(\rho)\le B-n|r|^2/6.
+\]
+So $|r|=O(\sqrt{\log n/n})$ and $\int (B-L)\dd\nu_\rho=O(\log n)$. For large $n$ the density of $\nu_\rho$ is bounded below by a fixed positive constant, by radial integration giving $(\det\rho)^{-1}(x^*\rho^{-1}x)^{-2}$. Hence $B=\int(B-L)\dd x=O(\log n)$ and $\int|L|\dd x\le 2B$.
+
+\page{3 \quad Shape of the peak}
+In unit Bloch sphere coordinates $v$ we have, with probability area measure,
+\[
+ \int L\Delta\psi=\sum_i\big(\psi(-a_i)-\textstyle\int\psi\big)
+\]
+for every smooth test function. Indeed $\Delta\log((1+a\cdot v)/2)=-1$ off $-a$, with a $2\log(\text{distance})$ singularity of mass one in this normalization. Thus $\int |L|=O(\log n)$ implies the empirical distribution of $a_i$ tends to uniform, with $\sum_i a_i=O(\log n)$ and $\sum_i a_i a_i^T=n(I_3/3+o(1))$.
+
+By $\log(1+s)\le s-s^2/8$ on $[-1,1]$,
+\[
+ P(\rho)\le O(\log n)|r|-c n|r|^2\le O((\log n)^2/n)
+ \tag{3}
+\]
+for some $c>0$, uniformly over all $\rho$. These conclusions also hold whenever $D=O(1)$ by the same bound on $L$.
+
+At the maximum in Section 2, rotate the right coordinates of all matrices and polarization vectors together so this matrix is positive by polar decomposition. It tends to $I_2/\sqrt2$. With $s_i=2u_i^*XX^*u_i$, the sum of $1-h_i/s_i$ there is $O(\log n)$ by (3) and Section 2. Consequently
+\[
+ \frac1n\sum_i(1-|u_i^*\bar b_i|^2)\longrightarrow 0 .
+\]
+Indeed at the maximum $h_i/s_i$ differs from $|u_i^*\bar b_i|^2$ by $o(1)$ uniformly. The joint empirical distribution of $(u_i,\bar b_i)$ on the projective product therefore tends to the uniform diagonal law.
+
+\subt{Excluding any other concentration region}
+On all matrices $\sum_i\log h_i$ is bounded above by
+\[
+ \sum_i\left[(s_i-1)-(s_i-1)^2/8-(s_i-h_i)/2\right].
+\]
+This follows by splitting the logarithm and using $s_i\le2$. Divided by $n$, this converges uniformly by compactness and continuity of the summands as functions of the rays and $X$. The linear term has zero limit. Equality to zero requires $X^*u$ parallel to $u$ for every $u$ by vanishing of the last loss. Thus $X$ is scalar. Outside any fixed neighborhood of the scalar ray the integrand is exponentially small.
+
+\page{4 \quad The sharp local integral}
+Use complex coordinates $z=p+\mathrm i q\in\C^3$ near the scalar ray,
+\[
+ X=\frac{I_2+z\cdot\sigma}{\sqrt{2(1+|z|^2)}},\qquad
+ \dd X=\frac{6}{\pi^3(1+|z|^2)^4}\dd^3 p\dd^3 q .
+\]
+The density follows by dividing independent standard complex Gaussian coordinates in the orthonormal Pauli basis by the first one and integrating it out.
+
+On a small fixed ball the $s_i$ are bounded away from zero. Even when individual $h_i$ vanish, the smooth majorant
+\[
+ F_n=\sum_i(\log s_i+h_i/s_i-1)
+\]
+bounds the log product above and itself is bounded by (3). By joint convergence, $F_n/n$ converges with two derivatives uniformly there to the corresponding diagonal average. The latter differs to second order by zero from the average of
+\[
+ \log\frac{|1+a\cdot z|^2}{1+|z|^2}
+ =2a\cdot p-\Re((a\cdot z)^2)-|z|^2+O(|z|^3),
+\]
+since for diagonal data $1-h_i/s_i=O(|z|^2)$. The averaged quadratic term is $-Q$, where $Q(p,q)=4|p|^2/3+2|q|^2/3$.
+
+For fixed small $\epsilon>0$, choose the ball so the Hessian of $F_n/n$ is bounded above by that of $-(1-\epsilon)Q$ for large $n$. Its maximum there is interior since the limit has a strict maximum at zero. Taylor expansion about that moving maximum, using (3), bounds $F_n$ by $o(1)-n(1-\epsilon)Q$ in translated coordinates. Integrate the Gaussian and let $\epsilon$ decrease to zero. With Section 3 this gives
+\[
+ \limsup n^3 I_n \le \frac6{\pi^3}\int_{\R^6}\ee^{-Q}=6A.
+\]
+
+Conversely take $D=\Theta_n$ (bounded, as shown below) and $b_i=\bar u_i$. At $z=w/\sqrt n$ the actual log product tends to $-Q(\Re w,\Im w)$ by the displayed expansion and the first two moment bounds. Integration on expanding scales by Fatou gives $\liminf n^3I_n\ge6A$. Equation (1) gives a positive lower bound, so the previous upper argument applies to maximizing sequences. This proves the reduction.
+\page{5 \quad The limiting constant}
+For $s\ge0$ put $\ell(s)=s-1-\log s$, infinite at zero. For a degree $n$ homogeneous binary form $p$ write $|p|$ for its modulus evaluated on unit representatives. By factorization into linear forms and $\int L=0$,
+\[
+ \log\Theta_n=\min_{p}\int_{\PP^1}\ell(|p|^2).
+\]
+Indeed the best rescaling gives mean square one. This is the log of the packing number of [4] at charge two, since passing to orthogonal rays converts overlaps to chordal distances. Even without its uniform bound, an isotropic Gaussian form with pointwise variance one gives expected cost $\gamma$.
+
+Consider random entire functions $f$ for which the law of the intensity field $|V(z)|^2$, $V(z)=\ee^{-|z|^2/2} f(z)$, is invariant under all plane translations. Set
+\[
+ \log\Theta=\inf_f \E\ell(|V(0)|^2).
+\]
+A finite cost gives a finite nonzero mean intensity. By constant rescaling we may take it to be one.
+
+\subt{Zooming in}
+Apply a Haar unitary change of variables to a mean-square-one minimizing form $p_n$. In the affine coordinate put
+\[
+ f_n(z)=p_n(1,z/\sqrt n),\qquad
+ V_n(z)=(1+|z|^2/n)^{-n/2}f_n(z).
+\]
+Here $p_n$ includes the random change. The intensity has mean one at each point. Since $\E|f_n(z)|^2\le\ee^{|z|^2}$, the submean inequality on disks bounds the expected squared supremum on every fixed compact set. Choosing simultaneous disk bounds with summable failure probabilities and using Montel's theorem gives tightness for local uniform convergence. Extract a weak limit along a subsequence attaining the lower limit of the costs.
+
+The intensity law for $V_n$ is unchanged by $z\mapsto (z+a)/(1-\bar a z/n)$, since this is a unitary rotation in the original coordinate. On compact sets this map tends uniformly to translation by $a$. Thus the limiting entire function has stationary intensity. Lower semicontinuity of $\ell$ gives $\log\Theta\le\liminf\log\Theta_n$.
+
+The same compactness argument on a normalized minimizing sequence of stationary fields gives a minimizer. In particular $\Theta>1$, since zero cost would force $|f(z)|=\ee^{|z|^2/2}$ everywhere almost surely by stationarity and continuity, contradicting harmonicity of the log modulus.
+
+\page{6 \quad Projecting local fields back onto the sphere}
+Take a stationary-intensity field of mean intensity one and finite cost. We construct trial forms for the reverse bound. Work in unit frames, so local values on overlaps differ by phases. In probability area measure the orthogonal projection onto degree $n$ forms has kernel $(n+1)$ times the $n$-th power of the Hermitian overlap (holomorphic in the evaluation coordinate). This follows by integrating the monomials, with squared norms $1/((n+1)\binom nj)$. In a rotated chart on the scale of Section 5 the kernel times integration measure is
+\[
+ \frac{(1+1/n)(1+z\bar w/n)^n}
+ {(1+|z|^2/n)^{n/2}(1+|w|^2/n)^{n/2+2}}\frac{\dif^2 w}{\pi}
+ \ \longrightarrow\
+ K(z,w)\frac{\dif^2 w}{\pi},
+ K=\ee^{z\bar w-(|z|^2+|w|^2)/2}
+\]
+uniformly on compact pairs. The limiting kernel reproduces $V$ on the plane. Indeed its modulus is $\ee^{-|z-w|^2/2}$, so the integral converges in random $L^2$ by the triangle inequality. On circles $w=z+h$ the integrand is $\ee^{-|z|^2/2-|h|^2}\ee^{-\bar z h}f(z+h)$, with angular mean $\ee^{-|h|^2}V(z)$.
+
+\subt{A partition and its core}
+Partition the sphere into its two unit coordinate disks (switch homogeneous coordinates for the second). In each disk keep all full grid squares of side $L/\sqrt n$ and leave the remainder empty. Here $L$ is fixed and large. Use for each square the rotated chart centered at its center $a$, namely $z=\sqrt n(\xi-a)/(1+\bar a\xi)$, in terms of disk coordinate $\xi$. Its image is bounded by $2L$ for large $n$. Fill the square in that unit frame with $V(z)$, taking separate copies. The resulting measurable section $U$ has expected integrated square at most one. So does its projection $W$.
+
+The core leaves strips of width $4R/\sqrt n$ along the square edges, $1<R<L/10$. Its complement has probability area $O(R/L+L/\sqrt n)$ by bounded disk density. For a core point $z$ the ball of radius $R$ lies inside its rotated square image by the displayed fractional map (its inverse on bounded sets has derivative bounded by $3/\sqrt n$). Thus the local integral giving $W$ agrees with the reproducing integral up to a small error estimated next.
+
+\page{7 \quad The logarithm and the boundary}
+Uniformly on the core we have
+\[
+ \big(\E|W(z)-V(z)|^2\big)^{1/2}\le C\ee^{-c R^2}+o_{n\to\infty}(1)
+\]
+for fixed $R,L$. For the part inside radius $R$ use the kernel convergence and the triangle inequality in random $L^2$. For the plane tail use $|K|$. For the spherical tail the squared overlap $s$ with the evaluation point is uniform under area measure. Outside that ball,
+\[
+ 1-s=\frac{|w-z|^2/n}{(1+|z|^2/n)(1+|w|^2/n)}\ge R^2/(2n)
+\]
+for large $n$, by monotonicity of $d^2/(1+(|z|+d)^2/n)$ in $d=|w-z|$. Integrating $(n+1)s^{n/2}$ there gives the asserted tail. The random $L^2$ norm of $U$ at every point is at most one.
+
+\subt{Stabilizing the geometric mean}
+Add to $W$ an independent isotropic Gaussian form with pointwise variance $\eta^2$ (use independent standard complex Gaussian coefficients times $\eta\sqrt{\binom nj}$ in the monomial basis). For a standard circular complex Gaussian $G$ let $J_\eta(v)=\E\log|v+\eta G|^2$. Angular averaging gives
+\[
+ J_\eta(v)=\E\log\max(|v|^2,\eta^2|G|^2)
+   \ge \max(\log|v|^2,\log\eta^2-\gamma).
+\]
+It is globally Lipschitz with constant $2/\eta$ since its radial derivative is $2(1-\ee^{-r^2/\eta^2})/r$. Thus on the core $\E J_\eta(W)$ is at least $\E\log|V(0)|^2$ minus $2/\eta$ times the above error. Elsewhere use the constant lower bound. These expectations are integrable by the square bounds and the smoothing.
+
+The perturbed form has expected integrated square at most $1+\eta^2$. Using its expected cost as an upper bound for $\log\Theta_n$, let $n\to\infty$, then $L\to\infty$, then $R\to\infty$, and finally $\eta\downarrow0$. This gives
+\[
+ \limsup\log\Theta_n\le-\E\log|V(0)|^2.
+\]
+Taking the infimum proves convergence, including the reciprocal convention $d_n\to1/\Theta$ in equations (1.4.7) and (2.1.5) of [4].
+
+\page{8 \quad A periodic version with a finite witness}
+For $Y>0$, $\tau=X+\mathrm i Y$ and $q=\exp(2\pi\mathrm i\tau)$ set
+\[
+ \theta_\tau(w)=\sum_{m\in\mathbb Z}\ee^{\pi\mathrm i\tau m^2+2\pi\mathrm i m w},
+ \qquad B_\tau(w)=\ee^{-2\pi(\Im w)^2/Y}|\theta_\tau(w)|^2.
+\]
+This density has periods $1,\tau$ by reindexing. It has a single double zero of the real density (simple holomorphic zero) at $(1+\tau)/2$ modulo periods, by the Jacobi triple product
+\[
+ \theta_\tau(w)=\prod_{m\ge1}(1-q^m)
+  (1+\ee^{2\pi\mathrm i((m-1/2)\tau+w)})
+  (1+\ee^{2\pi\mathrm i((m-1/2)\tau-w)}).
+\]
+On the centered period cell $w=x+y\tau$ average the log of each paired factor's modulus in $x$. Each gives zero for $|y|<1/2$ by angular averaging. The constant factors converge absolutely in log and the isolated boundary zeros are integrable. Hence
+\[
+ b_\tau=\av\log B_\tau=-\pi Y/6+2\sum_{m\ge1}\log|1-q^m|,
+ \qquad \av B_\tau=(2Y)^{-1/2}.
+\]
+For the latter identity average the squared series in $x$ and unfold the Gaussian in $y$. Cell averages use probability area.
+
+For any $k\ge1$ and shifts $a_j\in\C$ take $D_a(w)=\prod_{j=1}^k B_\tau(w-a_j)$. The ratio of its arithmetic to geometric mean is
+\[
+ T_\tau(a)=\ee^{-kb_\tau}\av D_a .
+\]
+It is an admissible plane ratio. Write $z=\sqrt{\pi k/Y}\,w$. Then $\log D_a+|z|^2$ is the log squared modulus of an entire function, since the extra real quadratic after factoring out the theta terms is harmonic, with lower terms affine. A uniform cell shift produces stationary intensity (translate the holomorphic field with the corresponding exponential correction), then rescale its mean to one. Thus $\Theta\le T_\tau(a)$. For $k=1$ the triangular cell gives $\Th$ on the front page.
+
+In fact $\Theta=\inf_{k,a} T_{\mathrm i}(a)$ using square periods only. Hence one strictly better square cell would disprove the proposed limit. The next two sections prove completeness of this comparison.
+
+\page{9 \quad Plane projection with square periods}
+Put $l=\sqrt{\pi k}$ and tile by the square lattice $\Gamma=l(\mathbb Z+\mathrm i\mathbb Z)$. For $\lambda=l(m+\mathrm i n)$ impose the translation rule
+\[
+ U(z+\lambda)=j_\lambda(z)U(z),
+ j_\lambda(z)=(-1)^{kmn}\exp(\mathrm i\Im(z\bar\lambda))
+ .
+\]
+The cocycle identity $j_{\lambda+\mu}(z)=j_\mu(z+\lambda)j_\lambda(z)$ follows from $l^2=\pi k$. Extend arbitrary square-integrable data on one cell by this rule. Define
+\[
+ W(z)=\int_{\C} K(z,w)U(w)\,\frac{\dif^2w}{\pi}.
+\]
+Absolute convergence locally follows from the Gaussian decay and the identical square integrals on translated cells. The output is a weighted entire function. Since
+$K(z+\lambda,w+\lambda)=j_\lambda(z)\overline{j_\lambda(w)}K(z,w)$, it has the same translation rule.
+
+\subt{Why this operator contracts}
+On one cell its kernel for measure $\dif^2w/\pi$ is
+\[
+ K_\Gamma(z,w)=\sum_{\lambda\in\Gamma}K(z,w+\lambda)j_\lambda(w).
+\]
+It is Hermitian, by replacing $\lambda$ by $-\lambda$ and using the covariance and cocycle identities. It reproduces weighted entire functions obeying the rule, by the circle argument of Section 6 since their modulus is bounded. Hence it is an orthogonal projection. It has finite rank since the kernel is continuous on the closed square and thus square integrable.
+
+If $\psi_j$ form an orthonormal basis of its range in the indicated measure, the independent complex Gaussian linear combination with unit coefficient variances has pointwise variance $\sum|\psi_j|^2=K_\Gamma(z,z)$. This lies in $[1/2,2]$ for all sufficiently large $k$, since the noncentral terms have sum of moduli bounded by $\sum_{\lambda\ne0}\ee^{-|\lambda|^2/2}=o(1)$. The kernel equality holds pointwise by continuity.
+
+\page{10 \quad Recovering all stationary intensities}
+Fill one square with the field $V$ of Section 6, extend by the translation rule and project as in Section 9. The expected mean square is at most one by contraction. At distance at least $R$ from the boundary the projected field differs from $V$ in random $L^2$ by at most $4\ee^{-R^2/2}$, by subtracting the two reproducing integrals and integrating the tail. The excluded fraction is $O(R/l)$. Add the Gaussian section from Section 9 multiplied by $\eta$. Section 7 applies pointwise with noise scale between $\eta/\sqrt2$ and $\sqrt2\eta$, so the Lipschitz constant is at most $2\sqrt2/\eta$, with lower bound $\log(\eta^2/2)-\gamma$. The square cost increases through the expected square term by at most $2\eta^2$.
+
+Letting $k\to\infty$, $R\to\infty$ and $\eta\downarrow0$ in order shows that the infimum of average costs over these weighted entire sections is at most $\log\Theta$, by choosing $V$ minimizing. For each nonzero section optimizing a constant scale gives the log ratio of arithmetic and geometric mean intensities.
+
+\subt{From a section to finitely many points}
+If $W$ is a nonzero weighted entire section, the ordinary plane Laplacian gives
+\[
+ \Delta\log|W|^2=4\pi\sum_\zeta m_\zeta\delta_\zeta-4,
+\]
+where the zeros have multiplicities $m_\zeta$. Integrate on the torus. There are exactly $k$ zeros counted with multiplicity. In $w=z/l$ coordinates choose $k$ shifts of $B_{\mathrm i}$ placing the zeros at these points. The difference between $\log|W|^2$ and the log of this product has zero distributional Laplacian. It is a periodic harmonic function, hence constant. This proves the reverse inequality in Section 8.
+
+As a consequence the sharp optical question is equivalent to a countable collection of inequalities
+\[
+ T_{\mathrm i}(a_1,\ldots,a_k)\ge\Th\qquad
+ (k\ge1,\quad a_j\in\mathbb Q+\mathrm i\mathbb Q).
+\]
+Indeed the arithmetic mean is continuous in the shifts and the log mean independent of them. The comparison allows repeated zeros, large cells and limits without periodic order. Restricting to a single zero per primitive cell would miss the central difficulty.
+\page{11 \quad Rigorous arithmetic for a trial cell}
+For $w=x+\mathrm i y$ the square density has the absolutely convergent expansion
+\[
+ B_{\mathrm i}(w)=2^{-1/2}\sum_{p,r\in\mathbb Z}
+   (-1)^{pr} g^{p^2+r^2}\ee^{2\pi\mathrm i(px+ry)},\qquad
+ g=\ee^{-\pi/2}.
+\]
+Indeed the $p$-th Fourier coefficient in $x$ from the squared theta series is $g^{p^2}\sum_m\exp(-2\pi(y+m+p/2)^2)$. Unfolding the Gaussian gives the formula. A shift simply translates $x,y$.
+
+\subt{The checker}
+Cut both frequency indices at absolute value $M$. A one-dimensional omitted tail is at most
+\[
+ d=\frac{2g^{(M+1)^2}}{1-g^{2M+3}},\qquad s=1+\frac{2g}{1-g}
+\]
+where $s$ bounds the whole one-dimensional sum. Both full and truncated densities are bounded by $s^2/\sqrt2$ and differ by at most $2ds/\sqrt2$. By telescoping, bound the product error by
+\[
+ k(2ds/\sqrt2)(s^2/\sqrt2)^{k-1}.
+\]
+Average the truncated product on an equally spaced $(kM+1)$ by $(kM+1)$ grid. This gives its exact integral because neither coordinate has any nonzero frequency divisible by $kM+1$. The program uses products of one-dimensional cosine sums and subtracts twice the odd-odd part for the sign.
+
+For both the square and triangular log means the neglected terms after order $N$ in Section 8 are bounded in modulus by
+\[
+ \frac{2|q|^{N+1}}{(1-|q|)(1-|q|^{N+1})}
+\]
+by expanding the logarithm. We use $N=M^2+4$ and real ball arithmetic. Require a positive lower endpoint for the trial and strict interval separation below the triangular benchmark.
+
+This is a sufficient check for disproof. For fixed rational shifts every strict improvement can in principle be certified by increasing the cutoff and then precision. An unsuccessful check cannot establish optimality.
+
+\page{12 \quad Benchmarks and limitations}
+\includegraphics[width=\linewidth]{cells.png}
+
+For integers $a,b>0$ use $2ab$ shifts
+\[
+ (2i+j)/(2a)+\mathrm i j/(2b),\qquad 0\le i<a,\quad 0\le j<2b .
+\]
+These form a lattice modulo the unit square. Its primitive shape has $\tau=1/2+\mathrm i a/(2b)$. The single-zero density in that shape, rescaled to match the zeros, gives the same ratio by the harmonic difference argument of Section 10. The figure uses coordinates rescaled to unit zero density. The middle panel shows part of the periodic extension with $(a,b)=(7,4)$.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Trial & Zeros in the specified cell & Mean ratio\\
+\midrule
+Square & 1 & 1.198140235\\
+$(2,1)$ & 4 & 1.189223704\\
+$(3,2)$ & 12 & 1.187963069\\
+$(5,3)$ & 30 & 1.185732739\\
+$(7,4)$ & 56 & 1.185541379\\
+Triangular & 1 & 1.185525395\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These values are rounded from separated enclosures in \texttt{controls.py}. Direct sums of the holomorphic series also check the 56-zero example and a nonsymmetric three-point trial in \texttt{independent.py}. We found no improvement in exploratory searches with unrestricted shifts for $2\le k\le12$. Local searches do not exclude better configurations.
+
+For an optical check use the six rays $(1,0),(0,1),(1,\pm1),(1,\pm\mathrm i)$ with normalization and conjugate labels. One copy of each gives a probability ratio $14/15$. Two copies of each in distinct input ports give $62731/28800$. The script \texttt{permanents.py} computes both by Ryser's subset expansion and by the Gaussian integral, summing squared monomial coefficients times multi-index factorials. These are examples only.
+
+\page{13 \quad Relation to prior work}
+\begin{enumerate}
+\item B. Seron, L. Novo and N. J. Cerf,
+\href{https://arxiv.org/abs/2203.01306v1}{Boson bunching is not maximized by indistinguishable particles}.
+Their construction establishes anomalous bunching with product polarizations. The present question concerns how large the effect can be for many occupied ports.
+\item L. Pioge, L. Novo and N. J. Cerf,
+\href{https://arxiv.org/abs/2607.19499v1}{A unified framework for anomalous boson bunching}.
+We use the event of all photons in the designated output subspace. The internal state is a product and every occupied input port carries one photon. Transposing the internal Gram matrix in an alternative convention is equivalent to conjugating all polarizations.
+\item Anonymous, \href{https://doi.org/10.5281/zenodo.24550760}{Sharp exponential rates for permanent-on-top and anomalous boson bunching at fixed rank}, November 2026, candidate release 0.1.0. Corollary 6.1 gives the base $\ee/2$ for our two complex dimensions on each side. The mixed and pure optimization, coherent integration and use of conjugate internal states have antecedents there. We use its specific optical rate as context only. Here the local integral keeps its full prefactor, including optimization over polarizations that may vary with $n$.
+\item U. Etayo, H. Hedenmalm and J. Ortega-Cerd\`a,
+\href{https://arxiv.org/abs/2507.20303v1}{A Bombieri-type inequality and equidistribution of points}.
+The minimum $\Theta_n$ is $\Theta_{n,2}(S)$ in their equation (2.1.7). Their Theorem 2.1.1 gives uniform bounds. They describe convergence of the reciprocal as conjectural after (1.4.7), referring to earlier work including [5]. Sections 5--7 above give a proposed proof at charge two. We use no numerical value of that limit from the literature.
+\item U. Etayo, \href{https://arxiv.org/abs/1912.05521v1}{A sharp Bombieri inequality, logarithmic energy and well conditioned polynomials}. This relates the norm of a product to configurations of roots and motivates the passage from columns to an angular intensity.
+\end{enumerate}
+
+\subt{Scope}
+The finite photon threshold in \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/1237}{Physics Commons PC-90109} concerns the onset of enhancement. The constant considered here measures its maximal size at large $n$. Our reduction neither decides that threshold nor assumes that crystalline order is optimal in the limiting plane problem.
+\end{document}
